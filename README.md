@@ -15,7 +15,7 @@ Qwen2.5-Coder-7B-Instruct zero-shot to **65.9%**. It uses only BIRD's training q
 and two lightweight adapters.
 
 > **Project status:** the core system, evaluation harness, SFT, DPO, RL, judge, answer-time selection, ablation code,
-> and demo are implemented. The remaining work is the final GPU ablation run, analyses from the saved outputs,
+> and demo are implemented, and the final ablation run (notebooks `87`, `88`) is complete. The remaining work is
 > publishing the two adapters, a public demo trial, and the final report.
 
 ## Contents
@@ -262,7 +262,7 @@ The demo and the latency benchmark both use `effsql.answer.System`, so the measu
 - Execution feedback catches failures and empty results well, but plausible wrong results remain difficult to verify.
 - The reported model uses 16-bit weights on an L4 or A100. The 4-bit T4 demo is a convenience mode, not the reported
   experimental setting.
-- The final ablation run and public adapter release are still pending.
+- The public adapter release is still pending.
 
 ## License
 
