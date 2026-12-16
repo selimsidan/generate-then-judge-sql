@@ -15,8 +15,9 @@ Qwen2.5-Coder-7B-Instruct zero-shot to **65.9%**. It uses only BIRD's training q
 and two lightweight adapters.
 
 > **Project status:** the core system, evaluation harness, SFT, DPO, RL, judge, answer-time selection, ablation code,
-> and demo are implemented, and the final ablation run (notebooks `87`, `88`) is complete. The remaining work is
-> publishing the two adapters, a public demo trial, and the final report.
+> and demo are implemented, the final ablation run (notebooks `87`, `88`) is complete, and the two adapters are public
+> on [Hugging Face](https://huggingface.co/selimsidan/generate-then-judge-sql). The remaining work is a public demo
+> trial and the final report.
 
 ## Contents
 

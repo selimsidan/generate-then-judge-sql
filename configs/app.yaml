@@ -2,7 +2,7 @@
 adapters:
   # Public Hugging Face model repository with the two LoRA adapters, one folder each.
   repo: selimsidan/generate-then-judge-sql
-  revision: null          # pinned to the published commit after the upload
+  revision: 276bbcd9996ebe82d53449b5d89a293b17d904ef  # the published commit (both adapters)
   generator: generator
   judge: verifier
   # Before anything is published: the same adapters read from Drive (runs/<name>/adapter).
