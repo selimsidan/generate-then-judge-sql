@@ -15,9 +15,9 @@ Qwen2.5-Coder-7B-Instruct zero-shot to **65.9%**. It uses only BIRD's training q
 and two lightweight adapters.
 
 > **Project status:** the core system, evaluation harness, SFT, DPO, RL, judge, answer-time selection, ablation code,
-> and demo are implemented, the final ablation run (notebooks `87`, `88`) is complete, and the two adapters are public
-> on [Hugging Face](https://huggingface.co/selimsidan/generate-then-judge-sql). The remaining work is a public demo
-> trial and the final report.
+> and demo are implemented, the final ablation run (notebooks `87`, `88`) is complete, the two adapters are public
+> on [Hugging Face](https://huggingface.co/selimsidan/generate-then-judge-sql), and the demo has been run from them on a
+> free T4. The remaining work is the final report.
 
 ## Contents
 
@@ -236,7 +236,7 @@ and the time spent in each stage.
 
 - **L4 or A100:** loads the same 16-bit base model used for the reported results.
 - **T4:** loads Qwen's 4-bit (AWQ) release of the base model so the demo fits on a free GPU; answers can differ slightly.
-- **Before the public adapters are pinned:** set `ADAPTERS = "drive"` in the notebook and use the experiment artifacts.
+- **Experiment artifacts instead of Hugging Face:** set `ADAPTERS = "drive"` in the notebook.
 
 The demo and the latency benchmark both use `effsql.answer.System`, so the measured path is the path shown in the UI.
 
@@ -263,7 +263,6 @@ The demo and the latency benchmark both use `effsql.answer.System`, so the measu
 - Execution feedback catches failures and empty results well, but plausible wrong results remain difficult to verify.
 - The reported model uses 16-bit weights on an L4 or A100. The 4-bit T4 demo is a convenience mode, not the reported
   experimental setting.
-- The public adapter release is still pending.
 
 ## License
 
