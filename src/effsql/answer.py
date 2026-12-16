@@ -11,9 +11,9 @@ Per question, as a user would ask it:
                and sees each result exactly as in training (the first vote.preview_rows rows);
   4. choose    a method of judge/vote.py (the final system: weighted_vote).
 
-The engine holds the base model once and both LoRA adapters (VLLMEngine). `quantize` loads the base model
-in 4 bit (bitsandbytes) for GPUs too small for 16 bit, such as a free Colab T4; answers can then differ
-slightly from the reported system.
+The engine holds the base model once and both LoRA adapters (VLLMEngine). `quantize` means model_cfg names a
+4-bit AWQ copy of the base model, for GPUs too small for 16 bit such as a free Colab T4 (vLLM 0.32 has no
+bitsandbytes, and AWQ runs on a T4); answers can then differ slightly from the reported system.
 """
 
 from __future__ import annotations
@@ -64,7 +64,7 @@ class VLLMEngine:
         from vllm.lora.request import LoRARequest
 
         rank = max(json.loads((d / "adapter_config.json").read_text(encoding="utf-8"))["r"] for d in (generator, judge))
-        kw: dict[str, Any] = {"quantization": "bitsandbytes", "dtype": "float16"} if quantize else \
+        kw: dict[str, Any] = {"quantization": "awq", "dtype": "float16"} if quantize else \
             {"dtype": model_cfg.get("dtype", "auto")}
         self.llm = LLM(model=model_cfg["id"], revision=model_cfg.get("revision"),
                        max_model_len=max_model_len or model_cfg.get("max_model_len"),

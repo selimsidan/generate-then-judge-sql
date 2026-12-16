@@ -26,9 +26,9 @@ gen = ["vllm==0.32.0"]
 # SFT with LoRA. transformers inside vLLM 0.32.0's range (>=5.16.1,<5.20.0) so training and
 # prediction share one environment; torch comes with vLLM (2.13.0).
 train = ["transformers==5.19.0", "peft==0.21.2"]
-# The demo (notebook 90): the page, the adapters from Hugging Face, 4-bit loading on small GPUs.
+# The demo (notebook 90): the page and the adapters from Hugging Face.
 # gradio 6: gradio 5 needs pydantic<2.12, pillow<12 and starlette<1, which vLLM 0.32.0 rules out.
-demo = ["gradio==6.31.0", "huggingface-hub>=0.34,<2", "bitsandbytes>=0.46.1"]
+demo = ["gradio==6.31.0", "huggingface-hub>=0.34,<2"]
 dev = ["pytest>=8.0", "pre-commit>=3.5", "nbstripout>=0.7"]
 
 [project.scripts]

@@ -235,7 +235,7 @@ shows the chosen SQL and result, every candidate query, what it returned, the ju
 and the time spent in each stage.
 
 - **L4 or A100:** loads the same 16-bit base model used for the reported results.
-- **T4:** loads the base model in 4 bit so the demo fits on a free GPU; answers can differ slightly.
+- **T4:** loads Qwen's 4-bit (AWQ) release of the base model so the demo fits on a free GPU; answers can differ slightly.
 - **Before the public adapters are pinned:** set `ADAPTERS = "drive"` in the notebook and use the experiment artifacts.
 
 The demo and the latency benchmark both use `effsql.answer.System`, so the measured path is the path shown in the UI.

@@ -30,6 +30,9 @@ runtime:
   full_min_gpu_gb: 22       # 16-bit weights need an L4 (24 GB) or an A100; smaller GPUs (T4) get 4 bit
   gpu_memory_utilization: 0.85
   quantized_max_model_len: 12288
+  # The 4-bit base model for small GPUs: Qwen's own AWQ release of the same model (vLLM 0.32 has no
+  # bitsandbytes; AWQ runs on a T4).
+  quantized_model: {id: Qwen/Qwen2.5-Coder-7B-Instruct-AWQ, revision: 8e8ed243bbe6f9a5aff549a0924562fc719b2b8a}
   display_rows: 20          # rows of the answer shown
   display_timeout_s: 30     # cap when the answer and the reference query are run again for showing
   examples_per_db: 6

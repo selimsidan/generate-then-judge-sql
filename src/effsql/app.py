@@ -89,7 +89,7 @@ def gpu_mode(full_min_gb: float) -> tuple[str, bool]:
     gb = props.total_memory / 2**30
     if gb >= full_min_gb:
         return f"{props.name} ({gb:.0f} GB): the model in 16 bit, exactly the reported system", False
-    return (f"{props.name} ({gb:.0f} GB): the base model in 4 bit to fit this GPU; answers can differ slightly "
+    return (f"{props.name} ({gb:.0f} GB): the base model in 4 bit (AWQ) to fit this GPU; answers can differ slightly "
             "from the reported system"), True
 
 
@@ -228,6 +228,8 @@ def prepare(config: str = "app.yaml", *, root: str | Path | None = None, adapter
     if make_engine is None:
         mode, quantize = gpu_mode(rc["full_min_gpu_gb"])
         model_cfg = base_model_cfg(load_config("train.yaml"), load_config("generate.yaml"))
+        if quantize:  # the same model, published by Qwen in 4 bit (AWQ); the adapters load on it unchanged
+            model_cfg = {**model_cfg, **rc["quantized_model"]}
 
         def make_engine() -> Any:
             return VLLMEngine(model_cfg, gen_dir, judge_dir, gpu_memory_utilization=rc["gpu_memory_utilization"],
